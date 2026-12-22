@@ -1,1109 +1,146 @@
-html
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Lucky Darbar Gym — 5:00 PM Progressive Overload Tracker</title>
-  <!-- Tailwind CSS -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Darbar</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Noto Sans Devanagari for crisp Hindi quotes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            hindi: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: #09090b;
-      background-image:
-        linear-gradient(180deg, rgba(8, 8, 12, 0.72) 0%, rgba(16, 12, 8, 0.80) 50%, rgba(6, 6, 9, 0.92) 100%),
-        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      color: #F4F4F5;
-      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, sans-serif;
     }
-
-    /* Frosted Glassmorphism Cards */
-    .glass-card {
-      background: rgba(15, 15, 20, 0.72);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(245, 158, 11, 0.22);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    details > summary {
+      list-style: none;
+      cursor: pointer;
     }
-
-    .glass-header {
-      background: rgba(12, 12, 16, 0.80);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.20);
-    }
-
-    .glass-nav {
-      background: rgba(12, 12, 16, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid rgba(245, 158, 11, 0.22);
-    }
-
-    .gold-gradient {
-      background: linear-gradient(135deg, #FBBF24 0%, #D97706 100%);
-    }
-
-    .gold-glow {
-      box-shadow: 0 0 22px rgba(245, 158, 11, 0.28);
-    }
-
-    .font-hindi {
-      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(245, 158, 11, 0.4);
-      border-radius: 999px;
-    }
-
-    /* Hide number input arrows */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tab-animate {
-      animation: fadeIn 0.22s ease-out;
+    details > summary::-webkit-details-marker {
+      display: none;
     }
   </style>
 </head>
-<body class="flex justify-center">
+<body class="w-full min-h-screen flex flex-col">
 
-  <!-- App Container (Mobile-First Centered Shell) -->
-  <div class="w-full min-h-screen flex flex-col relative">
-
-    <!-- Top Sticky Header -->
-    <header class="glass-header sticky top-0 z-30 px-4 py-3 flex items-center justify-between">
+  <!-- Header -->
+  <header class="w-full bg-gray-900/90 border-b border-amber-500/30 sticky top-0 z-50 backdrop-blur-md">
+    <div class="w-full px-6 py-4 flex items-center justify-between">
       <div>
-        <h1 class="text-lg font-extrabold tracking-tight text-amber-400 leading-none">
-          LUCKY DARBAR GYM
-        </h1>
-        <p class="text-[11px] font-medium text-zinc-300 mt-1 flex items-center gap-1.5">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 inline-block animate-pulse"></span>
-          5:00 PM Evening Session
-        </p>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-wide text-amber-400">LUCKY DARBAR</h1>
+        <p class="text-xs text-gray-400">Discipline • Strength • Music</p>
       </div>
-      <div class="flex items-center gap-2">
-        <div class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1">
-          <span>🔥</span>
-          <span id="headerStreak">0</span>
-        </div>
-      </div>
-    </header>
+      <span class="text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+        LIVE
+      </span>
+    </div>
+  </header>
 
-    <!-- Toast Notification Banner (No alert/confirm!) -->
-    <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm pointer-events-none opacity-0 transition-all duration-300">
-      <div id="toastInner" class="glass-card rounded-2xl px-4 py-3 text-center text-sm font-semibold text-amber-300 border border-amber-400/40 shadow-2xl">
-        Notification
-      </div>
+  <!-- Main Content (Full Width) -->
+  <main class="w-full flex-1 px-4 md:px-10 py-8 space-y-8">
+
+    <!-- Welcome Banner -->
+    <section class="w-full bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border border-gray-700 rounded-2xl p-6 md:p-8 text-center shadow-lg">
+      <h2 class="text-xl md:text-2xl font-bold text-white mb-2">Subah 5:00 Baje Ka Josh</h2>
+      <p class="text-gray-300 text-sm md:text-base max-w-2xl mx-auto">
+        "Mehnat itni khamoshi se karo ki kamyabi shor macha de."
+      </p>
+    </section>
+
+    <!-- Two Column Grid for Desktop / Full Width on Mobile -->
+    <div class="w-full grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Music Playlist Section -->
+      <section class="w-full bg-gray-900 border border-gray-800 rounded-2xl p-5 md:p-6 shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-amber-400">Workout Playlist</h3>
+          <a href="https://youtube.com/playlist?list=PLeSBLQQMsgIY&si=LZNEBkDJFAkPYCN7" target="_blank"
+             class="text-xs bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded-lg font-medium transition">
+            YouTube Par Kholo
+          </a>
+        </div>
+        <div class="w-full aspect-video rounded-xl overflow-hidden border border-gray-800 bg-black">
+          <iframe 
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/videoseries?list=PLeSBLQQMsgIY" 
+            title="Lucky Darbar Workout Playlist"
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p class="text-xs text-gray-400 mt-3">
+          Tip: Play dabakar apne workout ke dauran music enjoy karo.
+        </p>
+      </section>
+
+      <!-- Workout Schedule Section -->
+      <section class="w-full bg-gray-900 border border-gray-800 rounded-2xl p-5 md:p-6 shadow-md">
+        <h3 class="text-lg font-bold text-amber-400 mb-4">Weekly Workout Schedule</h3>
+        <div class="space-y-3">
+
+          <details class="bg-gray-800/80 rounded-xl border border-gray-700 p-4" open>
+            <summary class="font-semibold text-white flex justify-between items-center">
+              <span>Day 1: Chest & Triceps</span>
+              <span class="text-amber-400 text-sm">▼</span>
+            </summary>
+            <ul class="mt-3 text-sm text-gray-300 space-y-1.5 pl-2 border-l-2 border-amber-500">
+              <li>Incline Dumbbell Press (30°)</li>
+              <li>Flat Bench Press / Push-ups</li>
+              <li>Pec Deck Fly</li>
+              <li>Triceps Pushdown & Overhead Extension</li>
+            </ul>
+          </details>
+
+          <details class="bg-gray-800/80 rounded-xl border border-gray-700 p-4">
+            <summary class="font-semibold text-white flex justify-between items-center">
+              <span>Day 2: Back & Biceps</span>
+              <span class="text-amber-400 text-sm">▼</span>
+            </summary>
+            <ul class="mt-3 text-sm text-gray-300 space-y-1.5 pl-2 border-l-2 border-amber-500">
+              <li>Lat Pulldown (Wide Grip)</li>
+              <li>Chest-Supported Upper Back Row</li>
+              <li>Close-Grip V-Bar Pull-ups</li>
+              <li>Barbell / Dumbbell Bicep Curls</li>
+            </ul>
+          </details>
+
+          <details class="bg-gray-800/80 rounded-xl border border-gray-700 p-4">
+            <summary class="font-semibold text-white flex justify-between items-center">
+              <span>Day 3: Legs & Core</span>
+              <span class="text-amber-400 text-sm">▼</span>
+            </summary>
+            <ul class="mt-3 text-sm text-gray-300 space-y-1.5 pl-2 border-l-2 border-amber-500">
+              <li>Squats / Leg Press</li>
+              <li>Glute Bridge</li>
+              <li>Calf Raises</li>
+              <li>Plank (3 Sets)</li>
+            </ul>
+          </details>
+
+          <details class="bg-gray-800/80 rounded-xl border border-gray-700 p-4">
+            <summary class="font-semibold text-white flex justify-between items-center">
+              <span>Day 4: Shoulders & Arms</span>
+              <span class="text-amber-400 text-sm">▼</span>
+            </summary>
+            <ul class="mt-3 text-sm text-gray-300 space-y-1.5 pl-2 border-l-2 border-amber-500">
+              <li>Overhead Dumbbell Press</li>
+              <li>Lateral Raises</li>
+              <li>Face Pulls</li>
+              <li>Hammer Curls & Dips</li>
+            </ul>
+          </details>
+
+        </div>
+      </section>
+
     </div>
 
-    <!-- Main Scrollable Content Area -->
-    <main class="flex-1 px-4 pt-4 pb-28 space-y-4 overflow-x-hidden">
+  </main>
 
-      <!-- ========================================================= -->
-      <!-- TAB 1: HOME                                                -->
-      <!-- ========================================================= -->
-      <section id="tab-home" class="tab-content tab-animate space-y-4">
+  <!-- Footer -->
+  <footer class="w-full bg-gray-950 border-t border-gray-800 py-4 text-center text-xs text-gray-500">
+    © 2026 Lucky Darbar • Built for Consistency
+  </footer>
 
-        <!-- 90-Day Challenge Hero Card -->
-        <div class="glass-card rounded-3xl p-5 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <span class="text-[11px] uppercase tracking-widest text-amber-400 font-bold">90-Day Challenge</span>
-              <h2 class="text-2xl font-black text-white mt-0.5">
-                Day <span id="challengeDay">1</span> <span class="text-zinc-400 text-base font-semibold">/ 90</span>
-              </h2>
-            </div>
-            <div class="text-right">
-              <div class="text-xs text-zinc-400 font-medium">Total Volume</div>
-              <div class="text-xl font-extrabold text-amber-400"><span id="totalVolumeHome">0</span> kg</div>
-            </div>
-          </div>
-
-          <!-- Progress Bar -->
-          <div class="w-full h-2.5 bg-zinc-800/80 rounded-full overflow-hidden border border-white/5">
-            <div id="challengeBar" class="gold-gradient h-full rounded-full transition-all duration-500" style="width: 1%"></div>
-          </div>
-          <div class="flex justify-between text-[11px] text-zinc-400 mt-1.5 font-medium">
-            <span>Evening Grind (5:00 PM)</span>
-            <span id="challengePct">1% Done</span>
-          </div>
-        </div>
-
-        <!-- Streak & Desi Rank Row -->
-        <div class="grid grid-cols-2 gap-3">
-          <div class="glass-card rounded-2xl p-4 flex flex-col items-center text-center">
-            <span class="text-3xl mb-1">🔥</span>
-            <div class="text-2xl font-black text-white leading-none" id="homeStreak">0</div>
-            <div class="text-[11px] text-zinc-300 font-medium mt-1">Gym Streak (Days)</div>
-          </div>
-          <div class="glass-card rounded-2xl p-4 flex flex-col items-center text-center">
-            <span class="text-2xl mb-1" id="rankIcon">🥉</span>
-            <div class="text-sm font-extrabold text-amber-400 leading-tight" id="rankName">Rookie</div>
-            <div class="text-[10px] text-zinc-400 mt-1" id="rankNext">Next: Gym Lover</div>
-          </div>
-        </div>
-
-        <!-- Boost Josh (100% Hindi Motivation) Card -->
-        <div class="glass-card rounded-3xl p-5 border border-amber-400/35 relative">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Daily Fuel • मोटिवेशन</span>
-            <span class="text-lg">⚡</span>
-          </div>
-          <p id="hindiQuote" class="font-hindi text-xl font-extrabold text-white leading-relaxed text-center py-2">
-            "पसीना बहा लो आज, कल दुनिया देखेगी!"
-          </p>
-          <button onclick="boostJosh()" class="mt-3 w-full gold-gradient gold-glow text-zinc-950 font-extrabold py-3 rounded-2xl text-sm active:scale-[0.98] transition-transform flex items-center justify-center gap-2">
-            <span>🔥</span> Boost Josh
-          </button>
-        </div>
-
-        <!-- Daily Check-in Card -->
-        <div class="glass-card rounded-3xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white uppercase tracking-wide">Daily Check-in</h3>
-            <span class="text-[11px] text-zinc-400" id="homeDateLabel">Today</span>
-          </div>
-
-          <!-- Body Weight -->
-          <div class="flex items-center justify-between bg-black/30 rounded-2xl p-3 border border-white/5">
-            <div>
-              <div class="text-xs font-semibold text-zinc-300">Body Weight</div>
-              <div class="text-[10px] text-zinc-500">Target: Lean & Aesthetic</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <input id="bodyWeightInput" type="number" step="0.1" value="76" onchange="saveDailyCheckin()"
-                class="w-20 bg-zinc-900/90 border border-amber-400/30 rounded-xl px-2.5 py-1.5 text-center text-white font-bold text-sm focus:outline-none focus:border-amber-400" />
-              <span class="text-xs font-bold text-amber-400">kg</span>
-            </div>
-          </div>
-
-          <!-- Checkboxes -->
-          <div class="grid grid-cols-2 gap-3">
-            <label class="flex items-center gap-2.5 bg-black/30 rounded-2xl p-3 border border-white/5 cursor-pointer active:scale-[0.98] transition">
-              <input id="creatineCheck" type="checkbox" onchange="saveDailyCheckin()" class="w-4 h-4 accent-amber-500 rounded" />
-              <div>
-                <div class="text-xs font-bold text-white">Creatine</div>
-                <div class="text-[10px] text-zinc-400">Daily Dose</div>
-              </div>
-            </label>
-            <label class="flex items-center gap-2.5 bg-black/30 rounded-2xl p-3 border border-white/5 cursor-pointer active:scale-[0.98] transition">
-              <input id="proteinCheck" type="checkbox" onchange="saveDailyCheckin()" class="w-4 h-4 accent-amber-500 rounded" />
-              <div>
-                <div class="text-xs font-bold text-white">Protein</div>
-                <div class="text-[10px] text-zinc-400">Target Hit</div>
-              </div>
-            </label>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- TAB 2: WORKOUT                                             -->
-      <!-- ========================================================= -->
-      <section id="tab-workout" class="tab-content hidden tab-animate space-y-4">
-
-        <!-- Date & Split Selector Card -->
-        <div class="glass-card rounded-3xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="text-[11px] font-bold text-amber-400 uppercase tracking-wider" id="workoutDateDisplay">Today</div>
-              <h2 class="text-lg font-extrabold text-white" id="workoutSplitTitle">Chest & Triceps</h2>
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] text-zinc-400">Today's Volume</div>
-              <div class="text-base font-black text-amber-400"><span id="todayVolumeDisplay">0</span> kg</div>
-            </div>
-          </div>
-
-          <!-- Mon-Sat Split Pills -->
-          <div class="flex gap-1.5 overflow-x-auto pb-1">
-            <button onclick="selectSplit('Mon')" data-day="Mon" class="split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Mon</button>
-            <button onclick="selectSplit('Tue')" data-day="Tue" class="split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Tue</button>
-            <button onclick="selectSplit('Wed')" data-day="Wed" class="split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Wed</button>
-            <button onclick="selectSplit('Thu')" data-day="Thu" class="split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Thu</button>
-            <button onclick="selectSplit('Fri')" data-day="Fri" class="split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Fri</button>
-            <button onclick="selectSplit('Sat')" data-day="Sat" class="split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition">Sat</button>
-          </div>
-        </div>
-
-        <!-- Anti-Cheat Smart Rest Timer Banner -->
-        <div id="restTimerCard" class="hidden glass-card rounded-2xl p-4 border border-amber-400/60 bg-amber-950/30">
-          <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-2">
-              <span class="text-lg">⏱️</span>
-              <div>
-                <div class="text-xs font-bold text-amber-300 uppercase tracking-wide">Smart Rest Timer</div>
-                <div id="lockStatusText" class="text-[11px] text-zinc-300">Next set locked for anti-cheat</div>
-              </div>
-            </div>
-            <div class="text-2xl font-black text-amber-400 tabular-nums" id="restTimerValue">45s</div>
-          </div>
-          <div class="w-full h-2 bg-zinc-900 rounded-full overflow-hidden">
-            <div id="restTimerBar" class="gold-gradient h-full transition-all duration-1000 ease-linear" style="width: 100%"></div>
-          </div>
-        </div>
-
-        <!-- Exercise List Container -->
-        <div id="exerciseList" class="space-y-3">
-          <!-- Dynamically rendered by JS -->
-        </div>
-
-        <!-- Anti-Cheat Live Selfie Proof Card -->
-        <div class="glass-card rounded-3xl p-5 space-y-3 border border-amber-400/30">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-extrabold text-white">Live Selfie Proof</h3>
-              <p class="text-[11px] text-zinc-400">Anti-cheat check-in from gym camera</p>
-            </div>
-            <span id="selfieStatusBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-400">Pending</span>
-          </div>
-
-          <input id="selfieCameraInput" type="file" accept="image/*" capture="user" class="hidden" onchange="handleSelfieUpload(event)" />
-          <button onclick="document.getElementById('selfieCameraInput').click()" class="w-full bg-zinc-800/90 hover:bg-zinc-700 border border-amber-400/40 text-amber-300 font-bold py-3 rounded-2xl text-sm flex items-center justify-center gap-2 active:scale-[0.98] transition">
-            <span>📸</span> Live Selfie Proof
-          </button>
-
-          <div id="selfiePreviewWrap" class="hidden pt-1">
-            <img id="selfiePreviewImg" src="" alt="Proof Selfie" class="w-full h-44 object-cover rounded-2xl border border-amber-400/30" />
-          </div>
-        </div>
-
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- TAB 3: CALENDAR                                            -->
-      <!-- ========================================================= -->
-      <section id="tab-calendar" class="tab-content hidden tab-animate space-y-4">
-
-        <!-- Calendar Grid Card -->
-        <div class="glass-card rounded-3xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <button onclick="changeMonth(-1)" class="w-8 h-8 rounded-xl bg-zinc-800/80 text-white font-bold flex items-center justify-center active:scale-95">‹</button>
-            <h2 id="calendarMonthLabel" class="text-base font-extrabold text-amber-400">Month Year</h2>
-            <button onclick="changeMonth(1)" class="w-8 h-8 rounded-xl bg-zinc-800/80 text-white font-bold flex items-center justify-center active:scale-95">›</button>
-          </div>
-
-          <div class="grid grid-cols-7 text-center text-[10px] font-bold text-zinc-400 uppercase tracking-wider pt-1">
-            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
-          </div>
-          <div id="calendarGrid" class="grid grid-cols-7 gap-1.5">
-            <!-- Dynamically rendered -->
-          </div>
-        </div>
-
-        <!-- Selected Day Detail Card -->
-        <div id="calendarDayDetail" class="glass-card rounded-3xl p-4 space-y-3">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
-            <div>
-              <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Selected Date</div>
-              <h3 id="selectedDateHeading" class="text-sm font-extrabold text-white">Tap a day above</h3>
-            </div>
-            <div class="text-right">
-              <div class="text-[10px] text-zinc-400">Volume</div>
-              <div id="selectedDateVolume" class="text-sm font-black text-amber-400">0 kg</div>
-            </div>
-          </div>
-          <div id="selectedDateBody" class="text-xs text-zinc-300 space-y-2">
-            No workout logged on this date.
-          </div>
-        </div>
-
-        <!-- Backup & Share Actions -->
-        <div class="grid grid-cols-2 gap-3">
-          <button onclick="exportBackupJSON()" class="glass-card rounded-2xl py-3.5 px-3 text-xs font-bold text-amber-300 flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-            <span>💾</span> Backup Data
-          </button>
-          <button onclick="shareOnWhatsApp()" class="gold-gradient gold-glow rounded-2xl py-3.5 px-3 text-xs font-extrabold text-zinc-950 flex items-center justify-center gap-1.5 active:scale-[0.98] transition">
-            <span>📲</span> Share WhatsApp
-          </button>
-        </div>
-
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- TAB 4: MUSIC (CUSTOM YOUTUBE SONG ADDER)                   -->
-      <!-- ========================================================= -->
-      <section id="tab-music" class="tab-content hidden tab-animate space-y-4">
-
-        <!-- Video Embed Player Card -->
-        <div class="glass-card rounded-3xl overflow-hidden">
-          <div class="w-full aspect-video bg-black/80 relative flex items-center justify-center">
-            <iframe id="ytPlayerFrame" class="w-full h-full hidden" src="" title="Lucky Darbar Gym Music Player"
-              frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            <div id="ytPlaceholder" class="text-center px-6 py-8">
-              <div class="text-4xl mb-2">🎧</div>
-              <div class="text-sm font-bold text-white">Your Custom Gym Playlist</div>
-              <div class="text-[11px] text-zinc-400 mt-1">Paste any YouTube link below to add your songs one by one.</div>
-            </div>
-          </div>
-
-          <!-- Player Controls -->
-          <div class="p-3.5 flex items-center justify-between border-t border-white/10">
-            <div class="truncate pr-2">
-              <div class="text-[10px] uppercase tracking-wider text-amber-400 font-bold">Now Playing</div>
-              <div id="nowPlayingTitle" class="text-xs font-bold text-white truncate">No song selected</div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button onclick="playPrevSong()" class="w-9 h-9 rounded-xl bg-zinc-800/90 border border-white/10 text-white font-bold flex items-center justify-center active:scale-95">⏮</button>
-              <button onclick="playNextSong()" class="w-9 h-9 rounded-xl gold-gradient text-zinc-950 font-bold flex items-center justify-center active:scale-95">⏭</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Add Song Form -->
-        <div class="glass-card rounded-3xl p-4 space-y-3">
-          <h3 class="text-sm font-extrabold text-white">Add Custom YouTube Song</h3>
-          <input id="songTitleInput" type="text" placeholder="Song Name (e.g. Gym Phonk Mix)"
-            class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
-          <input id="songUrlInput" type="url" placeholder="Paste YouTube Video URL..."
-            class="w-full bg-black/40 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
-          <button onclick="addCustomSong()" class="w-full gold-gradient gold-glow text-zinc-950 font-extrabold py-3 rounded-2xl text-sm active:scale-[0.98] transition">
-            ➕ Add Song
-          </button>
-        </div>
-
-        <!-- Saved Songs List -->
-        <div class="glass-card rounded-3xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm font-bold text-white">Saved Songs</h3>
-            <span id="songCountBadge" class="text-[11px] text-amber-400 font-bold">0 songs</span>
-          </div>
-          <div id="songsListContainer" class="space-y-2">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-      </section>
-
-    </main>
-
-    <!-- Fixed 4-Tab Bottom Navigation Bar -->
-    <nav class="glass-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-40 px-2 py-2 grid grid-cols-4 gap-1">
-      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-amber-400 bg-amber-500/10 transition">
-        <span class="text-lg leading-none">🏠</span>
-        <span class="text-[11px] font-bold mt-1">Home</span>
-      </button>
-      <button onclick="switchTab('workout')" data-tab="workout" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-zinc-400 transition">
-        <span class="text-lg leading-none">💪</span>
-        <span class="text-[11px] font-bold mt-1">Workout</span>
-      </button>
-      <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-zinc-400 transition">
-        <span class="text-lg leading-none">📅</span>
-        <span class="text-[11px] font-bold mt-1">Calendar</span>
-      </button>
-      <button onclick="switchTab('music')" data-tab="music" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-zinc-400 transition">
-        <span class="text-lg leading-none">🎵</span>
-        <span class="text-[11px] font-bold mt-1">Music</span>
-      </button>
-    </nav>
-
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- APPLICATION JAVASCRIPT (100% Client-Side localStorage)     -->
-  <!-- ========================================================= -->
-  <script>
-    // Storage Keys
-    const STORE_KEY = 'lucky_darbar_gym_v2';
-
-    // 100% Bold Hindi Motivational Quotes
-    const HINDI_QUOTES = [
-      '"पसीना बहा लो आज, कल दुनिया देखेगी!"',
-      '"शाम 5 बजे का वक्त है भाई, बहाना नहीं चलेगा!"',
-      '"लोहा पिघलेगा आज, नया रिकॉर्ड बनेगा!"',
-      '"दर्द अस्थायी है, लेकिन मजबूत शरीर हमेशा रहेगा!"',
-      '"जो लोग आराम कर रहे हैं, तुम उनसे एक कदम आगे हो!"',
-      '"हर एक रिप (Rep) तुम्हें तुम्हारे सपने के करीब ले जाती है!"',
-      '"थकान सिर्फ दिमाग में होती है, शरीर में अभी बहुत जान बाकी है!"'
-    ];
-
-    // Mon–Sat Workout Split
-    const WORKOUT_SPLITS = {
-      Mon: {
-        title: 'Chest & Triceps',
-        exercises: [
-          '30° Incline Dumbbell Press',
-          'Flat Barbell Bench Press',
-          'Pec Deck Fly',
-          'Chest Dips',
-          'Triceps Rope Pushdown'
-        ]
-      },
-      Tue: {
-        title: 'Back & Biceps',
-        exercises: [
-          'Lat Pulldown',
-          'Chest-Supported Upper-Back Row',
-          'Seated Cable Row',
-          'Barbell Bicep Curl',
-          'Hammer Curl'
-        ]
-      },
-      Wed: {
-        title: 'Legs & Core',
-        exercises: [
-          'Barbell Back Squat',
-          'Romanian Deadlift',
-          'Leg Press',
-          'Glute Bridge',
-          'Plank Hold (sec)'
-        ]
-      },
-      Thu: {
-        title: 'Shoulders & Arms',
-        exercises: [
-          'Overhead Dumbbell Press',
-          'Lateral Raises',
-          'Face Pull',
-          'Incline Dumbbell Curl',
-          'Overhead Triceps Extension'
-        ]
-      },
-      Fri: {
-        title: 'Upper Body Power',
-        exercises: [
-          '30° Incline Dumbbell Press',
-          'Lat Pulldown',
-          'TRX Row',
-          'Cable Fly',
-          'Barbell Curl'
-        ]
-      },
-      Sat: {
-        title: 'Full Body & Pull-ups',
-        exercises: [
-          'Bodyweight Pull-ups',
-          'Push-ups',
-          'Dumbbell Goblet Squat',
-          'Face Pull',
-          'Plank Hold (sec)'
-        ]
-      }
-    };
-
-    // Strength Ranks based on total volume lifted (kg)
-    const RANKS = [
-      { name: 'Rookie', icon: '🥉', min: 0 },
-      { name: 'Gym Lover', icon: '🥈', min: 2500 },
-      { name: 'Iron Addict', icon: '🥇', min: 10000 },
-      { name: 'Desi Beast', icon: '🔥', min: 25000 },
-      { name: 'Real Champion', icon: '👑', min: 50000 }
-    ];
-
-    // Default App State
-    function getDefaultState() {
-      return {
-        logs: {},        // { 'YYYY-MM-DD': { split: 'Mon', sets: { 'Exercise': [{weight, reps, ts}] }, selfie: 'data:image...', volume: 0 } }
-        checkins: {},    // { 'YYYY-MM-DD': { weight: 76, creatine: false, protein: false } }
-        songs: [],       // [{ id, title, videoId }]
-        quoteIndex: 0
-      };
-    }
-
-    let appState = loadState();
-    let currentSplit = getTodaySplitKey();
-    let activeCalendarDate = new Date();
-    let selectedCalKey = getDateKey(new Date());
-    let currentSongIndex = -1;
-
-    // Anti-Cheat Timer Variables
-    let restTimerInterval = null;
-    let restSecondsLeft = 0;
-    let lockUntilTimestamp = 0;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
-        return { ...getDefaultState(), ...parsed };
-      } catch (e) {
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Storage almost full! Export backup & clear old selfies.');
-      }
-    }
-
-    function getDateKey(d = new Date()) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, '0');
-      const day = String(d.getDate()).padStart(2, '0');
-      return `${y}-${m}-${day}`;
-    }
-
-    function getTodaySplitKey() {
-      const map = ['Sat', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']; // Sunday defaults to Sat/Full Body
-      return map[new Date().getDay()];
-    }
-
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      const inner = document.getElementById('toastInner');
-      inner.textContent = msg;
-      box.classList.remove('opacity-0', '-translate-y-2');
-      box.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        box.classList.add('opacity-0', '-translate-y-2');
-        box.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
-    }
-
-    // Bottom Navigation Tab Switcher
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tabName;
-        btn.classList.toggle('text-amber-400', active);
-        btn.classList.toggle('bg-amber-500/10', active);
-        btn.classList.toggle('text-zinc-400', !active);
-      });
-
-      if (tabName === 'home') renderHome();
-      if (tabName === 'workout') renderWorkout();
-      if (tabName === 'calendar') renderCalendar();
-      if (tabName === 'music') renderMusic();
-    }
-
-    // ---------------- HOME TAB ----------------
-    function computeTotalStats() {
-      let totalVolume = 0;
-      const loggedDates = Object.keys(appState.logs)
-        .filter(k => (appState.logs[k].volume || 0) > 0 || appState.logs[k].selfie)
-        .sort();
-
-      loggedDates.forEach(k => {
-        totalVolume += Number(appState.logs[k].volume || 0);
-      });
-
-      // Compute consecutive streak ending today or yesterday
-      let streak = 0;
-      const d = new Date();
-      for (let i = 0; i < 365; i++) {
-        const key = getDateKey(d);
-        const log = appState.logs[key];
-        const done = log && ((log.volume || 0) > 0 || log.selfie);
-        if (done) {
-          streak++;
-        } else if (i > 0) {
-          break;
-        }
-        d.setDate(d.getDate() - 1);
-      }
-
-      const challengeDay = Math.min(90, Math.max(1, loggedDates.length || 1));
-      return { totalVolume, streak, challengeDay };
-    }
-
-    function renderHome() {
-      const { totalVolume, streak, challengeDay } = computeTotalStats();
-
-      document.getElementById('headerStreak').textContent = streak;
-      document.getElementById('homeStreak').textContent = streak;
-      document.getElementById('challengeDay').textContent = challengeDay;
-      document.getElementById('totalVolumeHome').textContent = totalVolume.toLocaleString();
-
-      const pct = Math.min(100, Math.round((challengeDay / 90) * 100));
-      document.getElementById('challengeBar').style.width = `${pct}%`;
-      document.getElementById('challengePct').textContent = `${pct}% Done`;
-
-      // Rank calculation
-      let currentRank = RANKS[0];
-      let nextRank = RANKS[1];
-      for (let i = 0; i < RANKS.length; i++) {
-        if (totalVolume >= RANKS[i].min) {
-          currentRank = RANKS[i];
-          nextRank = RANKS[i + 1] || null;
-        }
-      }
-      document.getElementById('rankIcon').textContent = currentRank.icon;
-      document.getElementById('rankName').textContent = currentRank.name;
-      document.getElementById('rankNext').textContent = nextRank
-        ? `Next: ${nextRank.name} (${nextRank.min.toLocaleString()} kg)`
-        : 'Max Rank Achieved!';
-
-      // Quote
-      document.getElementById('hindiQuote').textContent = HINDI_QUOTES[appState.quoteIndex % HINDI_QUOTES.length];
-
-      // Today's Check-in
-      const todayKey = getDateKey();
-      document.getElementById('homeDateLabel').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-      const ci = appState.checkins[todayKey] || { weight: 76, creatine: false, protein: false };
-      document.getElementById('bodyWeightInput').value = ci.weight;
-      document.getElementById('creatineCheck').checked = !!ci.creatine;
-      document.getElementById('proteinCheck').checked = !!ci.protein;
-    }
-
-    function boostJosh() {
-      appState.quoteIndex = (appState.quoteIndex + 1) % HINDI_QUOTES.length;
-      saveState();
-      document.getElementById('hindiQuote').textContent = HINDI_QUOTES[appState.quoteIndex];
-      showToast('Josh Boosted! 🔥');
-    }
-
-    function saveDailyCheckin() {
-      const todayKey = getDateKey();
-      appState.checkins[todayKey] = {
-        weight: parseFloat(document.getElementById('bodyWeightInput').value) || 76,
-        creatine: document.getElementById('creatineCheck').checked,
-        protein: document.getElementById('proteinCheck').checked
-      };
-      saveState();
-      showToast('Daily Check-in saved ✅');
-    }
-
-    // ---------------- WORKOUT TAB ----------------
-    function selectSplit(dayKey) {
-      currentSplit = dayKey;
-      renderWorkout();
-    }
-
-    function getPreviousBest(exerciseName) {
-      let bestWeight = 0;
-      let bestReps = 0;
-      Object.values(appState.logs).forEach(log => {
-        const sets = log.sets?.[exerciseName] || [];
-        sets.forEach(s => {
-          if (s.weight > bestWeight || (s.weight === bestWeight && s.reps > bestReps)) {
-            bestWeight = s.weight;
-            bestReps = s.reps;
-          }
-        });
-      });
-      return bestWeight > 0 ? `${bestWeight} kg × ${bestReps} reps` : 'No record yet';
-    }
-
-    function renderWorkout() {
-      const todayKey = getDateKey();
-      const todayLog = appState.logs[todayKey] || { split: currentSplit, sets: {}, volume: 0, selfie: null };
-
-      document.getElementById('workoutDateDisplay').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short' });
-      document.getElementById('workoutSplitTitle').textContent = WORKOUT_SPLITS[currentSplit].title;
-      document.getElementById('todayVolumeDisplay').textContent = Number(todayLog.volume || 0).toLocaleString();
-
-      // Update Split buttons
-      document.querySelectorAll('.split-btn').forEach(btn => {
-        const active = btn.dataset.day === currentSplit;
-        btn.className = active
-          ? 'split-btn px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap gold-gradient text-zinc-950 transition'
-          : 'split-btn px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-zinc-800/80 text-zinc-300 border border-white/5 transition';
-      });
-
-      // Render Exercise Cards
-      const listEl = document.getElementById('exerciseList');
-      listEl.innerHTML = '';
-
-      const isLocked = Date.now() < lockUntilTimestamp;
-
-      WORKOUT_SPLITS[currentSplit].exercises.forEach((exName, idx) => {
-        const prevBest = getPreviousBest(exName);
-        const loggedSets = todayLog.sets?.[exName] || [];
-
-        const card = document.createElement('div');
-        card.className = 'glass-card rounded-3xl p-4 space-y-3';
-
-        const setsHtml = loggedSets.length
-          ? `<div class="flex flex-wrap gap-1.5 pt-1">` +
-            loggedSets.map((s, si) => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300">S${si + 1}: ${s.weight}kg × ${s.reps}</span>`).join('') +
-            `</div>`
-          : '';
-
-        card.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <h4 class="text-sm font-extrabold text-white">${exName}</h4>
-              <div class="text-[11px] text-amber-400/90 font-medium mt-0.5">Previous Best: <span class="font-bold">${prevBest}</span></div>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300">${loggedSets.length} sets</span>
-          </div>
-          ${setsHtml}
-          <div class="grid grid-cols-3 gap-2 pt-1">
-            <input id="w-${idx}" type="number" step="0.5" placeholder="Weight (kg)"
-              class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-2 text-xs font-bold text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
-            <input id="r-${idx}" type="number" placeholder="Reps"
-              class="bg-black/40 border border-white/15 rounded-xl px-2.5 py-2 text-xs font-bold text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400" />
-            <button onclick="saveExerciseSet(${idx}, '${exName.replace(/'/g, "\\'")}')" ${isLocked ? 'disabled' : ''}
-              class="save-set-btn rounded-xl text-xs font-extrabold py-2 transition ${isLocked ? 'bg-zinc-700 text-zinc-400 cursor-not-allowed' : 'gold-gradient text-zinc-950 active:scale-95'}">
-              ${isLocked ? 'Locked' : 'Save Set'}
-            </button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-
-      // Render Selfie Proof status
-      const badge = document.getElementById('selfieStatusBadge');
-      const wrap = document.getElementById('selfiePreviewWrap');
-      const img = document.getElementById('selfiePreviewImg');
-      if (todayLog.selfie) {
-        badge.textContent = 'Verified ✅';
-        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
-        img.src = todayLog.selfie;
-        wrap.classList.remove('hidden');
-      } else {
-        badge.textContent = 'Pending';
-        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-400';
-        wrap.classList.add('hidden');
-      }
-    }
-
-    function saveExerciseSet(idx, exName) {
-      if (Date.now() < lockUntilTimestamp) {
-        const remain = Math.ceil((lockUntilTimestamp - Date.now()) / 1000);
-        showToast(`Anti-Cheat Lock: Wait ${remain}s before next set!`);
-        return;
-      }
-
-      const w = parseFloat(document.getElementById(`w-${idx}`).value);
-      const r = parseInt(document.getElementById(`r-${idx}`).value, 10);
-
-      if (!w || w <= 0 || !r || r <= 0) {
-        showToast('Enter valid Weight (kg) & Reps');
-        return;
-      }
-
-      const todayKey = getDateKey();
-      if (!appState.logs[todayKey]) {
-        appState.logs[todayKey] = { split: currentSplit, sets: {}, volume: 0, selfie: null };
-      }
-      if (!appState.logs[todayKey].sets[exName]) {
-        appState.logs[todayKey].sets[exName] = [];
-      }
-
-      appState.logs[todayKey].split = currentSplit;
-      appState.logs[todayKey].sets[exName].push({ weight: w, reps: r, ts: Date.now() });
-      appState.logs[todayKey].volume = (appState.logs[todayKey].volume || 0) + Math.round(w * r);
-
-      saveState();
-      startRestTimer();
-      renderWorkout();
-      showToast(`Saved: ${w}kg × ${r} reps 💪`);
-    }
-
-    function startRestTimer() {
-      clearInterval(restTimerInterval);
-      restSecondsLeft = 45;
-      lockUntilTimestamp = Date.now() + 30000; // 30s anti-cheat lock
-
-      const card = document.getElementById('restTimerCard');
-      const valEl = document.getElementById('restTimerValue');
-      const barEl = document.getElementById('restTimerBar');
-      const lockText = document.getElementById('lockStatusText');
-
-      card.classList.remove('hidden');
-
-      restTimerInterval = setInterval(() => {
-        restSecondsLeft--;
-        const lockRemain = Math.max(0, Math.ceil((lockUntilTimestamp - Date.now()) / 1000));
-
-        valEl.textContent = `${Math.max(0, restSecondsLeft)}s`;
-        barEl.style.width = `${Math.max(0, (restSecondsLeft / 45) * 100)}%`;
-
-        if (lockRemain > 0) {
-          lockText.textContent = `Next set locked for ${lockRemain}s (Anti-Cheat)`;
-        } else {
-          lockText.textContent = 'Unlocked! Ready for next set.';
-          document.querySelectorAll('.save-set-btn').forEach(b => {
-            b.disabled = false;
-            b.textContent = 'Save Set';
-            b.className = 'save-set-btn rounded-xl text-xs font-extrabold py-2 transition gold-gradient text-zinc-950 active:scale-95';
-          });
-        }
-
-        if (restSecondsLeft <= 0) {
-          clearInterval(restTimerInterval);
-          card.classList.add('hidden');
-          showToast('Rest Over! Agla set maaro 🔥');
-        }
-      }, 1000);
-    }
-
-    function handleSelfieUpload(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = new Image();
-        img.onload = function () {
-          // Compress thumbnail so localStorage stays lightweight
-          const canvas = document.createElement('canvas');
-          const maxW = 480;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
-
-          const todayKey = getDateKey();
-          if (!appState.logs[todayKey]) {
-            appState.logs[todayKey] = { split: currentSplit, sets: {}, volume: 0, selfie: null };
-          }
-          appState.logs[todayKey].selfie = dataUrl;
-          saveState();
-          renderWorkout();
-          showToast('Live Selfie Proof attached! ✅');
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // ---------------- CALENDAR TAB ----------------
-    function changeMonth(delta) {
-      activeCalendarDate.setMonth(activeCalendarDate.getMonth() + delta);
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      const year = activeCalendarDate.getFullYear();
-      const month = activeCalendarDate.getMonth();
-      document.getElementById('calendarMonthLabel').textContent = activeCalendarDate.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const grid = document.getElementById('calendarGrid');
-      grid.innerHTML = '';
-
-      for (let i = 0; i < firstDay; i++) {
-        grid.appendChild(document.createElement('div'));
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const dateObj = new Date(year, month, d);
-        const key = getDateKey(dateObj);
-        const log = appState.logs[key];
-        const done = log && ((log.volume || 0) > 0 || log.selfie);
-        const selected = key === selectedCalKey;
-
-        const btn = document.createElement('button');
-        btn.textContent = d;
-        btn.onclick = () => {
-          selectedCalKey = key;
-          renderCalendar();
-        };
-        btn.className = `h-9 rounded-xl text-xs font-bold flex items-center justify-center transition ${
-          done
-            ? 'gold-gradient text-zinc-950 font-extrabold shadow'
-            : 'bg-black/30 text-zinc-300 border border-white/5'
-        } ${selected ? 'ring-2 ring-amber-300 ring-offset-1 ring-offset-zinc-950' : ''}`;
-
-        grid.appendChild(btn);
-      }
-
-      renderSelectedDayDetail();
-    }
-
-    function renderSelectedDayDetail() {
-      const log = appState.logs[selectedCalKey];
-      document.getElementById('selectedDateHeading').textContent = selectedCalKey;
-      document.getElementById('selectedDateVolume').textContent = `${Number(log?.volume || 0).toLocaleString()} kg`;
-
-      const body = document.getElementById('selectedDateBody');
-      if (!log || ((log.volume || 0) === 0 && !log.selfie)) {
-        body.innerHTML = '<p class="text-zinc-400">No workout logged on this date.</p>';
-        return;
-      }
-
-      let html = `<div class="text-amber-300 font-bold">Split: ${WORKOUT_SPLITS[log.split]?.title || log.split}</div>`;
-      const exNames = Object.keys(log.sets || {});
-      exNames.forEach(name => {
-        const setStr = log.sets[name].map(s => `${s.weight}×${s.reps}`).join(', ');
-        html += `<div class="bg-black/30 rounded-xl px-3 py-2 border border-white/5 flex justify-between gap-2"><span class="font-semibold text-white truncate">${name}</span><span class="text-amber-400 font-bold shrink-0">${setStr}</span></div>`;
-      });
-
-      if (log.selfie) {
-        html += `<img src="${log.selfie}" alt="Saved proof" class="w-full h-36 object-cover rounded-2xl border border-amber-400/30 mt-2" />`;
-      }
-      body.innerHTML = html;
-    }
-
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `lucky-darbar-gym-backup-${getDateKey()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Backup JSON downloaded 💾');
-    }
-
-    function shareOnWhatsApp() {
-      const { totalVolume, streak } = computeTotalStats();
-      const todayLog = appState.logs[getDateKey()] || { volume: 0 };
-      const msg = `🔥 Lucky Darbar Gym (5:00 PM Session)\n📅 Date: ${getDateKey()}\n🏋️ Today's Volume: ${todayLog.volume || 0} kg\n⚡ Total Volume: ${totalVolume} kg\n🔥 Streak: ${streak} Days\n\n"पसीना बहा लो आज, कल दुनिया देखेगी!"`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-    }
-
-    // ---------------- MUSIC TAB (CUSTOM YOUTUBE ADDER) ----------------
-    function extractYouTubeId(url) {
-      try {
-        const reg = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/|youtube\.com\/shorts\/)([^"&?\/\s]{11})/;
-        const match = url.match(reg);
-        return match ? match[1] : null;
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function addCustomSong() {
-      const title = document.getElementById('songTitleInput').value.trim();
-      const url = document.getElementById('songUrlInput').value.trim();
-      const videoId = extractYouTubeId(url);
-
-      if (!title || !videoId) {
-        showToast('Enter Song Name & valid YouTube URL!');
-        return;
-      }
-
-      appState.songs.push({ id: Date.now(), title, videoId });
-      saveState();
-
-      document.getElementById('songTitleInput').value = '';
-      document.getElementById('songUrlInput').value = '';
-
-      if (currentSongIndex === -1) {
-        playSong(appState.songs.length - 1);
-      } else {
-        renderMusic();
-      }
-      showToast('Song added to playlist! 🎵');
-    }
-
-    function playSong(index) {
-      if (index < 0 || index >= appState.songs.length) return;
-      currentSongIndex = index;
-      const song = appState.songs[index];
-
-      const frame = document.getElementById('ytPlayerFrame');
-      const placeholder = document.getElementById('ytPlaceholder');
-      frame.src = `https://www.youtube.com/embed/${song.videoId}?autoplay=1&rel=0`;
-      frame.classList.remove('hidden');
-      placeholder.classList.add('hidden');
-      document.getElementById('nowPlayingTitle').textContent = song.title;
-
-      renderMusic();
-    }
-
-    function playNextSong() {
-      if (!appState.songs.length) return;
-      playSong((currentSongIndex + 1) % appState.songs.length);
-    }
-
-    function playPrevSong() {
-      if (!appState.songs.length) return;
-      playSong((currentSongIndex - 1 + appState.songs.length) % appState.songs.length);
-    }
-
-    function deleteSong(idx, e) {
-      e.stopPropagation();
-      appState.songs.splice(idx, 1);
-      if (currentSongIndex === idx) {
-        currentSongIndex = -1;
-        document.getElementById('ytPlayerFrame').src = '';
-        document.getElementById('ytPlayerFrame').classList.add('hidden');
-        document.getElementById('ytPlaceholder').classList.remove('hidden');
-        document.getElementById('nowPlayingTitle').textContent = 'No song selected';
-      } else if (currentSongIndex > idx) {
-        currentSongIndex--;
-      }
-      saveState();
-      renderMusic();
-      showToast('Song removed');
-    }
-
-    function renderMusic() {
-      const container = document.getElementById('songsListContainer');
-      document.getElementById('songCountBadge').textContent = `${appState.songs.length} songs`;
-      container.innerHTML = '';
-
-      if (!appState.songs.length) {
-        container.innerHTML = '<div class="text-xs text-zinc-400 text-center py-4">No songs added yet. Paste a YouTube link above!</div>';
-        return;
-      }
-
-      appState.songs.forEach((song, idx) => {
-        const active = idx === currentSongIndex;
-        const row = document.createElement('div');
-        row.onclick = () => playSong(idx);
-        row.className = `flex items-center justify-between gap-2 p-3 rounded-2xl cursor-pointer transition border ${
-          active
-            ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
-            : 'bg-black/35 border-white/5 text-white hover:bg-white/5'
-        }`;
-
-        row.innerHTML = `
-          <div class="flex items-center gap-2.5 truncate">
-            <span class="text-base">${active ? '▶️' : '🎵'}</span>
-            <span class="text-xs font-bold truncate">${song.title}</span>
-          </div>
-          <button onclick="deleteSong(${idx}, event)" class="px-2 py-1 rounded-lg bg-red-500/15 text-red-400 text-[11px] font-bold shrink-0 active:scale-95">Del</button>
-        `;
-        container.appendChild(row);
-      });
-    }
-
-    // Boot App
-    window.addEventListener('DOMContentLoaded', () => {
-      renderHome();
-      renderMusic();
-    });
-  </script>
 </body>
 </html>
-```
